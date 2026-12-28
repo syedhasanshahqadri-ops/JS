@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 4: Days Between Two Dates</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 4: Days Between Two Dates</h1>
+<p>Choose two dates to calculate the number of days between them.</p>
+<div class="row"><div><label for="start">Start date</label><input type="date" id="start"></div><div><label for="end">End date</label><input type="date" id="end"></div></div>
+<button id="calculate">Calculate</button><div class="result" id="result"></div>
+
+</main><script>
+document.getElementById('calculate').addEventListener('click',()=>{
+const a=document.getElementById('start').value,b=document.getElementById('end').value,out=document.getElementById('result');
+if(!a||!b){out.textContent='Please select both dates.';return;}
+const days=Math.abs(Date.UTC(...a.split('-').map((v,i)=>i===1?Number(v)-1:Number(v)))-Date.UTC(...b.split('-').map((v,i)=>i===1?Number(v)-1:Number(v))))/86400000;
+const whole=Math.round(days),weeks=Math.floor(whole/7),remaining=whole%7;
+out.textContent=`Total: ${whole} Days (${weeks} Weeks, ${remaining} Days)`;
+});
+</script></body></html>

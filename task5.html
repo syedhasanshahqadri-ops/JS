@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 5: Event Countdown Timer</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 5: Event Countdown Timer</h1>
+<p>Enter an event name and its date and time.</p>
+<label for="eventName">Event name</label><input id="eventName" type="text" placeholder="My event">
+<label for="eventDate">Event date and time</label><input id="eventDate" type="datetime-local">
+<button id="start">Start countdown</button><div class="result" id="result">Your countdown will appear here.</div>
+
+</main><script>
+let timer;const out=document.getElementById('result');
+document.getElementById('start').addEventListener('click',()=>{clearInterval(timer);
+const name=document.getElementById('eventName').value.trim()||'Your event',value=document.getElementById('eventDate').value,target=new Date(value);
+if(!value||Number.isNaN(target.getTime())){out.textContent='Please enter a valid event date and time.';return;}
+function update(){const diff=target-new Date();if(diff<=0){out.textContent=`${name}: Event Started!`;clearInterval(timer);return;}
+const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+out.textContent=`${name}: ${d} days, ${h} hours, ${m} minutes, ${s} seconds remaining`;}
+update();timer=setInterval(update,1000);
+});
+</script></body></html>

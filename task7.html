@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 7: Meeting Scheduler</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 7: Meeting Scheduler</h1>
+<p>Enter the meeting date, starting time and duration to calculate its ending time and status.</p>
+<label for="date">Meeting date</label><input type="date" id="date">
+<div class="row"><div><label for="time">Starting time</label><input type="time" id="time"></div><div><label for="duration">Duration (minutes)</label><input type="number" id="duration" min="1" value="60"></div></div>
+<button id="calculate">Calculate meeting</button><div class="result" id="result"></div>
+
+</main><script>
+document.getElementById('calculate').addEventListener('click',()=>{
+const date=document.getElementById('date').value,time=document.getElementById('time').value,duration=Number(document.getElementById('duration').value),out=document.getElementById('result');
+if(!date||!time||!Number.isFinite(duration)||duration<=0){out.textContent='Enter a date, start time and positive duration.';return;}
+const start=new Date(`${date}T${time}`),end=new Date(start.getTime()+duration*60000),now=new Date();
+const status=now<start?'Upcoming':now<end?'Ongoing':'Completed';
+out.textContent=`Start: ${start.toLocaleString()} | End: ${end.toLocaleString()} | Status: ${status}`;
+});
+</script></body></html>

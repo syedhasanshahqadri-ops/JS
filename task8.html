@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 8: Time Zone Converter</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 8: Time Zone Converter</h1>
+<p>These clocks show the current time in four cities, including their local date.</p>
+<div class="result" id="zones">Loading times…</div>
+
+</main><script>
+const zones=[['Karachi','Asia/Karachi'],['London','Europe/London'],['New York','America/New_York'],['Tokyo','Asia/Tokyo']];
+function update(){document.getElementById('zones').innerHTML=zones.map(([city,zone])=>`<p><strong>${city}:</strong> ${new Intl.DateTimeFormat('en-US',{timeZone:zone,dateStyle:'full',timeStyle:'medium'}).format(new Date())}</p>`).join('');}
+update();setInterval(update,1000);
+</script></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 2: Age Calculator</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 2: Age Calculator</h1>
+<p>Enter your date of birth to calculate your age in years, months and days.</p>
+<label for="dob">Date of birth</label><input type="date" id="dob">
+<button id="calculate">Calculate age</button><div class="result" id="result" aria-live="polite">Your age will appear here.</div>
+
+</main><script>
+const dob=document.getElementById('dob'),result=document.getElementById('result');
+const today=new Date();dob.max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+document.getElementById('calculate').addEventListener('click',()=>{
+if(!dob.value){result.textContent='Please enter your date of birth.';return;}
+const birth=new Date(dob.value+'T00:00:00'),now=new Date();if(birth>now){result.textContent='Future dates are not allowed.';return;}
+let years=now.getFullYear()-birth.getFullYear(),months=now.getMonth()-birth.getMonth(),days=now.getDate()-birth.getDate();
+if(days<0){months--;const daysInPrevMonth=new Date(now.getFullYear(),now.getMonth(),0).getDate();days+=daysInPrevMonth;}
+if(months<0){years--;months+=12;}
+result.textContent=`Your Age: ${years} Years, ${months} Months, ${days} Days`;
+});
+</script></body></html>

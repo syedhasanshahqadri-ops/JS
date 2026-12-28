@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 3: Birthday Countdown</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 3: Birthday Countdown</h1>
+<p>Enter your birthday. The countdown will target the next occurrence of that month and day.</p>
+<label for="birthday">Birthday</label><input type="date" id="birthday">
+<div class="result" id="countdown">Choose your birthday to start.</div>
+
+</main><script>
+const input=document.getElementById('birthday'),out=document.getElementById('countdown');let timer;
+function update(){if(!input.value)return;const b=new Date(input.value+'T00:00:00'),now=new Date();
+let target=new Date(now.getFullYear(),b.getMonth(),b.getDate());
+if(target<new Date(now.getFullYear(),now.getMonth(),now.getDate()))target.setFullYear(now.getFullYear()+1);
+const diff=target-now;if(diff<=0){out.textContent='Happy Birthday!';return;}
+const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
+out.textContent=`${days} days, ${hours} hours, ${mins} minutes, ${secs} seconds remaining`;
+}
+input.addEventListener('change',()=>{clearInterval(timer);update();timer=setInterval(update,1000);}); 
+</script></body></html>

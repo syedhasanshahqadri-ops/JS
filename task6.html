@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 6: Working Days Calculator</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 6: Working Days Calculator</h1>
+<p>Calculate weekdays between two dates, excluding Saturday and Sunday. Both selected dates are included if they are weekdays.</p>
+<div class="row"><div><label for="start">Starting date</label><input type="date" id="start"></div><div><label for="end">Ending date</label><input type="date" id="end"></div></div>
+<button id="calculate">Calculate working days</button><div class="result" id="result"></div>
+
+</main><script>
+document.getElementById('calculate').addEventListener('click',()=>{
+const s=document.getElementById('start').value,e=document.getElementById('end').value,out=document.getElementById('result');
+if(!s||!e){out.textContent='Please select both dates.';return;}
+let start=new Date(s+'T12:00:00'),end=new Date(e+'T12:00:00');if(start>end){out.textContent='Ending date must be on or after starting date.';return;}
+let count=0;for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const day=d.getDay();if(day!==0&&day!==6)count++;}
+out.textContent=`Total working days: ${count}`;
+});
+</script></body></html>

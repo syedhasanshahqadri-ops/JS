@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 10: Subscription Expiry Tracker</title><style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
+main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
+h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
+input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
+a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
+</style></head><body><main>
+<p><a href="index.html">← All tasks</a></p><h1>Task 10: Subscription Expiry Tracker</h1>
+<p>Add subscriptions and their expiry dates. The list is sorted by nearest expiry.</p>
+<div class="row"><div><label for="name">Subscription name</label><input id="name" placeholder="Example: Music service"></div><div><label for="expiry">Expiry date</label><input type="date" id="expiry"></div></div>
+<button id="add">Add subscription</button><div class="result" id="list">No subscriptions added yet.</div>
+<p class="muted">This version keeps entries in this page while it is open. The PDF's localStorage bonus can be added as a follow-up.</p>
+
+</main><script>
+let subscriptions=[];const list=document.getElementById('list');
+function render(){if(!subscriptions.length){list.textContent='No subscriptions added yet.';return;}
+const today=new Date();today.setHours(0,0,0,0);
+subscriptions.sort((a,b)=>new Date(a.expiry)-new Date(b.expiry));
+list.innerHTML=subscriptions.map(s=>{const date=new Date(s.expiry+'T00:00:00'),days=Math.ceil((date-today)/86400000);
+let status=days<0?'Expired':days===0?'Expires today':days<=7?`Warning: ${days} day(s) remaining`:`${days} days remaining`;
+return `<p><strong>${escapeHtml(s.name)}</strong> — ${s.expiry}<br>${status}</p>`;}).join('');}
+function escapeHtml(text){return text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('add').addEventListener('click',()=>{const name=document.getElementById('name').value.trim(),expiry=document.getElementById('expiry').value;
+if(!name||!expiry){list.textContent='Please enter a name and expiry date.';return;}
+subscriptions.push({name,expiry});document.getElementById('name').value='';document.getElementById('expiry').value='';render();});
+</script></body></html>
