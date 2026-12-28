@@ -1,25 +1,648 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JavaScript Date & Time Tasks</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b1b">
+<title>ChronoVerse | Date & Time Lab</title>
+
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f3f5f9;color:#202533}
-header{background:#202124;color:white;padding:38px 20px;text-align:center}header h1{margin:0 0 10px}
-main{max-width:900px;margin:30px auto;padding:0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-a{display:block;padding:20px;background:white;border-radius:12px;color:#1769aa;text-decoration:none;font-weight:bold;box-shadow:0 2px 8px #00000012}
-a:hover{transform:translateY(-2px);box-shadow:0 5px 14px #00000018}small{display:block;color:#667085;font-weight:normal;margin-top:7px}
-</style></head>
-<body><header><h1>JavaScript Date & Time</h1><p>10 practical tasks — each task has its own HTML, CSS and JavaScript.</p></header>
-<main><div class="grid">
-<a href="task1.html">Task 1: Digital Clock<small>Live clock · 12/24-hour format</small></a>
-<a href="task2.html">Task 2: Age Calculator<small>Years, months and days</small></a>
-<a href="task3.html">Task 3: Birthday Countdown<small>Countdown to next birthday</small></a>
-<a href="task4.html">Task 4: Days Between Two Dates<small>Days, weeks and remaining days</small></a>
-<a href="task5.html">Task 5: Event Countdown Timer<small>Countdown to an event</small></a>
-<a href="task6.html">Task 6: Working Days Calculator<small>Exclude Saturday and Sunday</small></a>
-<a href="task7.html">Task 7: Meeting Scheduler<small>Calculate end time and status</small></a>
-<a href="task8.html">Task 8: Time Zone Converter<small>Karachi, London, New York, Tokyo</small></a>
-<a href="task9.html">Task 9: Monthly Calendar<small>Month navigation and today highlight</small></a>
-<a href="task10.html">Task 10: Subscription Tracker<small>Expiry warnings and sorting</small></a>
-</div></main></body></html>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#080b1b;
+ --cyan:#42e8ff;
+ --purple:#9c69ff;
+ --pink:#ff64bd;
+ --white:#f5f7ff;
+}
+
+body{
+ font-family:Inter,Arial,sans-serif;
+ color:var(--white);
+ background:var(--bg);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+/* Animated background */
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:-30%;
+ z-index:-3;
+ background:
+ radial-gradient(ellipse at 20% 20%,#143e70 0%,transparent 35%),
+ radial-gradient(ellipse at 80% 30%,#45206b 0%,transparent 35%),
+ radial-gradient(ellipse at 50% 85%,#123d59 0%,transparent 40%);
+ filter:blur(50px);
+ animation:bgMove 14s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove{
+ 0%{transform:translate(-3%,-2%) rotate(0deg) scale(1)}
+ 100%{transform:translate(3%,2%) rotate(8deg) scale(1.15)}
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-1;
+ pointer-events:none;
+}
+
+/* Grid overlay */
+
+.grid-bg{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ background-image:
+ linear-gradient(#ffffff08 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+/* Header */
+
+header{
+ min-height:410px;
+ padding:65px 20px 50px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+}
+
+.badge{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ border:1px solid #42e8ff55;
+ padding:9px 17px;
+ border-radius:50px;
+ color:var(--cyan);
+ background:#42e8ff0d;
+ font-size:11px;
+ letter-spacing:2px;
+ font-weight:800;
+ margin-bottom:25px;
+ box-shadow:0 0 25px #42e8ff18;
+}
+
+.pulse{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#48ffbc;
+ box-shadow:0 0 12px #48ffbc;
+ animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+ 50%{opacity:.3;transform:scale(.6)}
+}
+
+h1{
+ font-size:clamp(38px,7vw,76px);
+ font-weight:900;
+ letter-spacing:-3px;
+ line-height:1.1;
+}
+
+h1 span{
+ background:linear-gradient(90deg,#fff,#42e8ff,#ae83ff,#ff70c4);
+ background-size:250%;
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+ animation:gradient 5s linear infinite;
+}
+
+@keyframes gradient{
+ to{background-position:250%}
+}
+
+.subtitle{
+ color:#a9b3d0;
+ font-size:15px;
+ line-height:1.8;
+ max-width:580px;
+ margin:20px auto 25px;
+}
+
+.clock{
+ font-family:Orbitron,monospace;
+ font-size:clamp(21px,4vw,31px);
+ font-weight:700;
+ letter-spacing:3px;
+ color:var(--cyan);
+ text-shadow:0 0 20px #42e8ff77;
+}
+
+.date{
+ color:#8490ae;
+ font-size:12px;
+ margin-top:10px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+/* Main */
+
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:15px 25px 80px;
+}
+
+.section-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:18px;
+ margin-bottom:27px;
+}
+
+.section-title{
+ font-size:22px;
+ font-weight:800;
+}
+
+.section-title span{color:var(--cyan)}
+
+.count{
+ color:#9da8c7;
+ font-size:12px;
+ margin-top:7px;
+}
+
+.search{
+ width:min(310px,100%);
+ position:relative;
+}
+
+.search input{
+ width:100%;
+ background:#ffffff0a;
+ border:1px solid #ffffff20;
+ padding:14px 17px;
+ border-radius:12px;
+ outline:none;
+ color:white;
+ font-size:13px;
+ transition:.3s;
+}
+
+.search input:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 20px #42e8ff20;
+}
+
+.search input::placeholder{color:#7f8aa7}
+
+/* Cards */
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+ gap:20px;
+ perspective:1200px;
+}
+
+.card{
+ min-height:195px;
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ padding:23px;
+ border-radius:19px;
+ text-decoration:none;
+ color:white;
+ background:linear-gradient(145deg,#ffffff13,#ffffff05);
+ border:1px solid #ffffff19;
+ backdrop-filter:blur(18px);
+ overflow:hidden;
+ transform-style:preserve-3d;
+ transition:border-color .3s,box-shadow .3s;
+ opacity:0;
+ animation:appear .7s forwards;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ right:-90px;
+ top:-100px;
+ background:var(--glow);
+ filter:blur(65px);
+ opacity:.35;
+ transition:.4s;
+ pointer-events:none;
+}
+
+.card:hover{
+ border-color:var(--accent);
+ box-shadow:0 15px 45px #0008,0 0 25px var(--glow);
+}
+
+.card:hover:before{
+ opacity:.75;
+ transform:scale(1.6);
+}
+
+.card:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(110deg,transparent 35%,#ffffff13 50%,transparent 65%);
+ transform:translateX(-120%);
+ transition:.7s;
+ pointer-events:none;
+}
+
+.card:hover:after{transform:translateX(120%)}
+
+.card-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:relative;
+ z-index:1;
+ transform:translateZ(30px);
+}
+
+.icon{
+ width:52px;
+ height:52px;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ border-radius:15px;
+ background:var(--glow);
+ background-color:color-mix(in srgb,var(--accent) 15%,transparent);
+ border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+ box-shadow:0 0 20px var(--glow);
+}
+
+.number{
+ font-family:Orbitron,monospace;
+ color:#ffffff45;
+ font-size:12px;
+}
+
+.card-content{
+ position:relative;
+ z-index:1;
+ transform:translateZ(25px);
+}
+
+.card h3{
+ font-size:17px;
+ font-weight:800;
+ margin-bottom:8px;
+}
+
+.card p{
+ font-size:12px;
+ color:#aab4d0;
+ line-height:1.6;
+}
+
+.card-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:17px;
+ position:relative;
+ z-index:1;
+ transform:translateZ(35px);
+}
+
+.tag{
+ color:var(--accent);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.arrow{
+ width:30px;
+ height:30px;
+ display:grid;
+ place-items:center;
+ border:1px solid #ffffff25;
+ border-radius:50%;
+ color:var(--accent);
+ transition:.3s;
+}
+
+.card:hover .arrow{
+ background:var(--accent);
+ color:#080b1b;
+ transform:rotate(-45deg);
+}
+
+.empty{
+ display:none;
+ text-align:center;
+ padding:50px;
+ color:#9ba8c5;
+ grid-column:1/-1;
+}
+
+/* Footer */
+
+footer{
+ border-top:1px solid #ffffff12;
+ padding:25px 15px;
+ text-align:center;
+ color:#77839e;
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+footer span{color:var(--cyan)}
+
+@media(max-width:600px){
+ header{min-height:370px;padding-top:45px}
+ h1{letter-spacing:-2px}
+ main{padding:10px 17px 55px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{padding:16px;min-height:185px}
+ .icon{width:43px;height:43px;font-size:21px}
+ .card h3{font-size:14px}
+ .card p{font-size:11px}
+ .section-title{font-size:19px}
+ .search{width:100%}
+}
+
+@media(max-width:360px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="grid-bg"></div>
+
+<header>
+ <div class="badge">
+  <span class="pulse"></span>
+  INTERACTIVE JAVASCRIPT LAB
+ </div>
+
+ <h1>CHRONO<span>VERSE</span></h1>
+
+ <p class="subtitle">
+  Explore the world of JavaScript Date & Time.
+  Ten interactive projects. One futuristic learning experience.
+ </p>
+
+ <div class="clock" id="clock">00:00:00</div>
+ <div class="date" id="date">Loading date...</div>
+</header>
+
+<main>
+
+ <div class="section-top">
+  <div>
+   <div class="section-title">Explore <span>Experiments</span></div>
+   <div class="count">10 INTERACTIVE PROJECTS · SELECT TO LAUNCH</div>
+  </div>
+
+  <div class="search">
+   <input id="search" type="search" placeholder="⌕  Search date & time tasks...">
+  </div>
+ </div>
+
+ <div class="grid" id="taskGrid">
+
+  <a class="card" href="task1.html" style="--accent:#42e8ff;--glow:#42e8ff">
+   <div class="card-top"><div class="icon">◷</div><span class="number">01 / 10</span></div>
+   <div class="card-content"><h3>Digital Clock</h3><p>Live clock with 12-hour and 24-hour format.</p></div>
+   <div class="card-bottom"><span class="tag">LIVE TIME</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task2.html" style="--accent:#a77bff;--glow:#905aff">
+   <div class="card-top"><div class="icon">🎂</div><span class="number">02 / 10</span></div>
+   <div class="card-content"><h3>Age Calculator</h3><p>Calculate years, months and days precisely.</p></div>
+   <div class="card-bottom"><span class="tag">CALCULATOR</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task3.html" style="--accent:#ff72c5;--glow:#ff55b8">
+   <div class="card-top"><div class="icon">🎉</div><span class="number">03 / 10</span></div>
+   <div class="card-content"><h3>Birthday Countdown</h3><p>Discover the time remaining until your birthday.</p></div>
+   <div class="card-bottom"><span class="tag">COUNTDOWN</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task4.html" style="--accent:#53ffbc;--glow:#39e9a6">
+   <div class="card-top"><div class="icon">📅</div><span class="number">04 / 10</span></div>
+   <div class="card-content"><h3>Days Between Dates</h3><p>Calculate days, weeks and remaining days.</p></div>
+   <div class="card-bottom"><span class="tag">DATE MATH</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task5.html" style="--accent:#ffb45e;--glow:#ff9d43">
+   <div class="card-top"><div class="icon">⏳</div><span class="number">05 / 10</span></div>
+   <div class="card-content"><h3>Event Countdown</h3><p>Track the remaining time to any special event.</p></div>
+   <div class="card-bottom"><span class="tag">EVENT TIMER</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task6.html" style="--accent:#61a5ff;--glow:#398bff">
+   <div class="card-top"><div class="icon">💼</div><span class="number">06 / 10</span></div>
+   <div class="card-content"><h3>Working Days</h3><p>Calculate weekdays excluding weekends.</p></div>
+   <div class="card-bottom"><span class="tag">PRODUCTIVITY</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task7.html" style="--accent:#ff7182;--glow:#ff526e">
+   <div class="card-top"><div class="icon">🕒</div><span class="number">07 / 10</span></div>
+   <div class="card-content"><h3>Meeting Scheduler</h3><p>Calculate meeting end time and status.</p></div>
+   <div class="card-bottom"><span class="tag">SCHEDULER</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task8.html" style="--accent:#b5a0ff;--glow:#9578ff">
+   <div class="card-top"><div class="icon">🌍</div><span class="number">08 / 10</span></div>
+   <div class="card-content"><h3>Time Zone Converter</h3><p>Compare Karachi, London, New York and Tokyo.</p></div>
+   <div class="card-bottom"><span class="tag">GLOBAL TIME</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task9.html" style="--accent:#46e8d0;--glow:#24d8bd">
+   <div class="card-top"><div class="icon">🗓️</div><span class="number">09 / 10</span></div>
+   <div class="card-content"><h3>Monthly Calendar</h3><p>Navigate months and highlight today's date.</p></div>
+   <div class="card-bottom"><span class="tag">CALENDAR</span><span class="arrow">↗</span></div>
+  </a>
+
+  <a class="card" href="task10.html" style="--accent:#ffca70;--glow:#ffb84b">
+   <div class="card-top"><div class="icon">🔔</div><span class="number">10 / 10</span></div>
+   <div class="card-content"><h3>Subscription Tracker</h3><p>Monitor expiry dates and sort subscriptions.</p></div>
+   <div class="card-bottom"><span class="tag">TRACKER</span><span class="arrow">↗</span></div>
+  </a>
+
+  <div class="empty" id="empty">No matching experiments found.</div>
+
+ </div>
+</main>
+
+<footer>
+ BUILT WITH <span>JAVASCRIPT</span> · DATE & TIME EXPERIMENTS · CHRONOVERSE
+</footer>
+
+<script>
+/* Live clock */
+
+function updateClock(){
+ const now=new Date();
+
+ document.getElementById("clock").textContent=
+ now.toLocaleTimeString("en-GB");
+
+ document.getElementById("date").textContent=
+ now.toLocaleDateString("en-US",{
+ weekday:"long",
+ year:"numeric",
+ month:"long",
+ day:"numeric"
+ });
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+
+/* Search */
+
+const search=document.getElementById("search");
+const cards=[...document.querySelectorAll(".card")];
+const empty=document.getElementById("empty");
+
+search.addEventListener("input",()=>{
+ const query=search.value.toLowerCase().trim();
+ let visible=0;
+
+ cards.forEach(card=>{
+ const match=card.textContent.toLowerCase().includes(query);
+ card.style.display=match?"flex":"none";
+ if(match)visible++;
+ });
+
+ empty.style.display=visible?"none":"block";
+});
+
+
+/* 3D card tilt */
+
+const isTouch=window.matchMedia("(pointer: coarse)").matches;
+
+if(!isTouch){
+ cards.forEach(card=>{
+ card.addEventListener("mousemove",e=>{
+ const rect=card.getBoundingClientRect();
+
+ const x=(e.clientX-rect.left)/rect.width;
+ const y=(e.clientY-rect.top)/rect.height;
+
+ const rotateY=(x-.5)*14;
+ const rotateX=(.5-y)*14;
+
+ card.style.transform=
+ `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+ });
+
+ card.addEventListener("mouseleave",()=>{
+ card.style.transform=
+ "perspective(900px) rotateX(0) rotateY(0) translateY(0)";
+ });
+ });
+}
+
+
+/* Animated particle network */
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+let width,height,particles=[];
+
+function resize(){
+ width=canvas.width=window.innerWidth;
+ height=canvas.height=window.innerHeight;
+
+ particles=Array.from({length:Math.min(75,Math.floor(width/17))},()=>({
+ x:Math.random()*width,
+ y:Math.random()*height,
+ vx:(Math.random()-.5)*.35,
+ vy:(Math.random()-.5)*.35,
+ size:Math.random()*1.8+.5
+ }));
+}
+
+function animate(){
+ ctx.clearRect(0,0,width,height);
+
+ particles.forEach((p,i)=>{
+ p.x+=p.vx;
+ p.y+=p.vy;
+
+ if(p.x<0||p.x>width)p.vx*=-1;
+ if(p.y<0||p.y>height)p.vy*=-1;
+
+ ctx.beginPath();
+ ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ ctx.fillStyle="#7deaff99";
+ ctx.fill();
+
+ for(let j=i+1;j<particles.length;j++){
+ const q=particles[j];
+ const dx=p.x-q.x;
+ const dy=p.y-q.y;
+ const distance=Math.sqrt(dx*dx+dy*dy);
+
+ if(distance<115){
+ ctx.beginPath();
+ ctx.moveTo(p.x,p.y);
+ ctx.lineTo(q.x,q.y);
+ ctx.strokeStyle=`rgba(90,190,255,${(1-distance/115)*.15})`;
+ ctx.lineWidth=.7;
+ ctx.stroke();
+ }
+ }
+ });
+
+ requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+window.addEventListener("resize",resize);
+
+
+/* Stagger card animations */
+
+cards.forEach((card,index)=>{
+ card.style.animationDelay=(index*.075)+"s";
+});
+</script>
+
+</body>
+</html>
