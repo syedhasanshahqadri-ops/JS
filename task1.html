@@ -1,25 +1,83 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task 1: Digital Clock</title><style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
-main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
-h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
-input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
-input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
-button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
-a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
-</style></head><body><main>
-<p><a href="index.html">← All tasks</a></p><h1>Task 1: Digital Clock</h1>
-<p>See the current time update every second. Switch between 12-hour and 24-hour formats.</p>
-<div class="result" id="clock" style="font-size:2.2rem;text-align:center;font-weight:bold">--:--:--</div>
-<label for="format">Time format</label><select id="format"><option value="12">12-hour</option><option value="24">24-hour</option></select>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 1: Digital Clock | JS Date Lab</title>
+    <style>
+        :root { --primary: #7C3AED; --accent: #06B6D4; --bg: #080B18; --card-bg: #151B30; --text: #F8FAFC; --border: #2A3655; }
+        [data-theme="light"] { --bg: #F8FAFC; --card-bg: #FFFFFF; --text: #0F172A; --border: #E2E8F0; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+        body { background:var(--bg); color:var(--text); padding:20px; min-height:100vh; display:flex; flex-direction:column; justify-content:space-between; }
+        .container { max-width:800px; margin:0 auto; width:100%; }
+        header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); margin-bottom:40px; }
+        header a { color:var(--text); text-decoration:none; font-weight:600; }
+        .card { background:var(--card-bg); border:1px solid var(--border); padding:40px; border-radius:16px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+        .clock-display { font-size:4rem; font-weight:700; color:var(--accent); margin:30px 0; letter-spacing:2px; }
+        .controls { display:flex; justify-content:center; gap:15px; margin-top:20px; }
+        button { background:var(--primary); color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-weight:600; }
+        footer { text-align:center; padding:20px; color:#888; border-top:1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html">← Back to Home</a>
+            <h3>Task 1: Digital Clock</h3>
+            <a href="task2.html">Next Task →</a>
+        </header>
 
-</main><script>
-const clock=document.getElementById('clock'),format=document.getElementById('format');
-function showTime(){const now=new Date();let h=now.getHours();const ampm=h>=12?'PM':'AM';
-if(format.value==='12'){h=h%12||12;}
-const pad=n=>String(n).padStart(2,'0');
-clock.textContent=`${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`+(format.value==='12'?' '+ampm:'');}
-format.addEventListener('change',showTime);showTime();setInterval(showTime,1000);
-</script></body></html>
+        <div class="card">
+            <h2>Live Digital Clock</h2>
+            <p style="color:#888; margin-top:5px;">Concepts: Date(), getHours(), getMinutes(), getSeconds()</p>
+            
+            <div class="clock-display" id="clockBox">00:00:00 AM</div>
+            <p id="dateBox" style="font-size:1.2rem; margin-bottom:20px;">Loading date...</p>
+
+            <div class="controls">
+                <button id="formatBtn">Switch to 24-Hour</button>
+                <button id="pauseBtn" style="background:#2563EB;">Pause Clock</button>
+            </div>
+        </div>
+    </div>
+    <footer><p>JS Date & Time Lab &bull; Task 1</p></footer>
+
+    <script>
+        let is24Hour = false;
+        let isPaused = false;
+
+        document.getElementById('formatBtn').addEventListener('click', () => {
+            is24Hour = !is24Hour;
+            document.getElementById('formatBtn').textContent = is24Hour ? "Switch to 12-Hour" : "Switch to 24-Hour";
+        });
+
+        document.getElementById('pauseBtn').addEventListener('click', () => {
+            isPaused = !isPaused;
+            document.getElementById('pauseBtn').textContent = isPaused ? "Resume Clock" : "Pause Clock";
+            document.getElementById('pauseBtn').style.background = isPaused ? "#22C55E" : "#2563EB";
+        });
+
+        function updateClock() {
+            if (isPaused) return;
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            let ampm = '';
+
+            if (!is24Hour) {
+                ampm = hours >= 12 ? ' PM' : ' AM';
+                hours = hours % 12 || 12;
+            }
+            hours = String(hours).padStart(2, '0');
+
+            document.getElementById('clockBox').textContent = `${hours}:${minutes}:${seconds}${ampm}`;
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('dateBox').textContent = now.toLocaleDateString(undefined, options);
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
