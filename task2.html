@@ -1,29 +1,84 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task 2: Age Calculator</title><style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
-main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
-h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
-input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
-input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
-button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
-a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
-</style></head><body><main>
-<p><a href="index.html">← All tasks</a></p><h1>Task 2: Age Calculator</h1>
-<p>Enter your date of birth to calculate your age in years, months and days.</p>
-<label for="dob">Date of birth</label><input type="date" id="dob">
-<button id="calculate">Calculate age</button><div class="result" id="result" aria-live="polite">Your age will appear here.</div>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 2: Age Calculator | JS Date Lab</title>
+    <style>
+        :root { --primary: #7C3AED; --accent: #06B6D4; --bg: #080B18; --card-bg: #151B30; --text: #F8FAFC; --border: #2A3655; }
+        [data-theme="light"] { --bg: #F8FAFC; --card-bg: #FFFFFF; --text: #0F172A; --border: #E2E8F0; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+        body { background:var(--bg); color:var(--text); padding:20px; min-height:100vh; display:flex; flex-direction:column; justify-content:space-between; }
+        .container { max-width:800px; margin:0 auto; width:100%; }
+        header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); margin-bottom:40px; }
+        header a { color:var(--text); text-decoration:none; font-weight:600; }
+        .card { background:var(--card-bg); border:1px solid var(--border); padding:40px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+        .form-group { margin-bottom:20px; }
+        label { display:block; margin-bottom:8px; font-weight:600; }
+        input { width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
+        button { background:var(--primary); color:white; border:none; padding:12px 24px; border-radius:8px; cursor:pointer; font-weight:600; width:100%; }
+        .result { margin-top:25px; padding:20px; background:var(--bg); border-radius:8px; border:1px solid var(--border); text-align:center; font-size:1.2rem; font-weight:600; color:var(--accent); display:none; }
+        footer { text-align:center; padding:20px; color:#888; border-top:1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="task1.html">← Previous Task</a>
+            <h3>Task 2: Age Calculator</h3>
+            <a href="task3.html">Next Task →</a>
+        </header>
 
-</main><script>
-const dob=document.getElementById('dob'),result=document.getElementById('result');
-const today=new Date();dob.max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
-document.getElementById('calculate').addEventListener('click',()=>{
-if(!dob.value){result.textContent='Please enter your date of birth.';return;}
-const birth=new Date(dob.value+'T00:00:00'),now=new Date();if(birth>now){result.textContent='Future dates are not allowed.';return;}
-let years=now.getFullYear()-birth.getFullYear(),months=now.getMonth()-birth.getMonth(),days=now.getDate()-birth.getDate();
-if(days<0){months--;const daysInPrevMonth=new Date(now.getFullYear(),now.getMonth(),0).getDate();days+=daysInPrevMonth;}
-if(months<0){years--;months+=12;}
-result.textContent=`Your Age: ${years} Years, ${months} Months, ${days} Days`;
-});
-</script></body></html>
+        <div class="card">
+            <h2>Calculate Your Exact Age</h2>
+            <p style="color:#888; margin-top:5px; margin-bottom:20px;">Concepts: getFullYear(), getMonth(), getDate()</p>
+            
+            <div class="form-group">
+                <label>Enter Date of Birth:</label>
+                <input type="date" id="dobInput">
+            </div>
+            <button id="calcBtn">Calculate Age</button>
+
+            <div class="result" id="resultBox"></div>
+        </div>
+    </div>
+    <footer><p>JS Date & Time Lab &bull; Task 2</p></footer>
+
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', () => {
+            const dobVal = document.getElementById('dobInput').value;
+            const resultBox = document.getElementById('resultBox');
+            
+            if (!dobVal) {
+                alert("Please select your date of birth.");
+                return;
+            }
+
+            const dob = new Date(dobVal);
+            const today = new Date();
+
+            if (dob > today) {
+                alert("Future date is not allowed!");
+                return;
+            }
+
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            resultBox.style.display = 'block';
+            resultBox.textContent = `Your Age: ${years} Years, ${months} Months, ${days} Days`;
+        });
+    </script>
+</body>
+</html>
