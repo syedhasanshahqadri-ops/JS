@@ -1,28 +1,93 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task 3: Birthday Countdown</title><style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
-main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
-h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
-input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
-input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
-button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
-a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
-</style></head><body><main>
-<p><a href="index.html">← All tasks</a></p><h1>Task 3: Birthday Countdown</h1>
-<p>Enter your birthday. The countdown will target the next occurrence of that month and day.</p>
-<label for="birthday">Birthday</label><input type="date" id="birthday">
-<div class="result" id="countdown">Choose your birthday to start.</div>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 3: Birthday Countdown | JS Date Lab</title>
+    <style>
+        :root { --primary: #7C3AED; --accent: #06B6D4; --bg: #080B18; --card-bg: #151B30; --text: #F8FAFC; --border: #2A3655; }
+        [data-theme="light"] { --bg: #F8FAFC; --card-bg: #FFFFFF; --text: #0F172A; --border: #E2E8F0; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+        body { background:var(--bg); color:var(--text); padding:20px; min-height:100vh; display:flex; flex-direction:column; justify-content:space-between; }
+        .container { max-width:800px; margin:0 auto; width:100%; }
+        header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); margin-bottom:40px; }
+        header a { color:var(--text); text-decoration:none; font-weight:600; }
+        .card { background:var(--card-bg); border:1px solid var(--border); padding:40px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.2); text-align:center; }
+        input { width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:20px; }
+        button { background:var(--primary); color:white; border:none; padding:12px 24px; border-radius:8px; cursor:pointer; font-weight:600; width:100%; }
+        .countdown-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:15px; margin-top:30px; }
+        .time-box { background:var(--bg); padding:15px; border-radius:8px; border:1px solid var(--border); }
+        .time-box span { font-size:2rem; font-weight:700; color:var(--accent); display:block; }
+        footer { text-align:center; padding:20px; color:#888; border-top:1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="task2.html">← Previous Task</a>
+            <h3>Task 3: Birthday Countdown</h3>
+            <a href="task4.html">Next Task →</a>
+        </header>
 
-</main><script>
-const input=document.getElementById('birthday'),out=document.getElementById('countdown');let timer;
-function update(){if(!input.value)return;const b=new Date(input.value+'T00:00:00'),now=new Date();
-let target=new Date(now.getFullYear(),b.getMonth(),b.getDate());
-if(target<new Date(now.getFullYear(),now.getMonth(),now.getDate()))target.setFullYear(now.getFullYear()+1);
-const diff=target-now;if(diff<=0){out.textContent='Happy Birthday!';return;}
-const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
-out.textContent=`${days} days, ${hours} hours, ${mins} minutes, ${secs} seconds remaining`;
-}
-input.addEventListener('change',()=>{clearInterval(timer);update();timer=setInterval(update,1000);}); 
-</script></body></html>
+        <div class="card">
+            <h2>Next Birthday Countdown</h2>
+            <p style="color:#888; margin-top:5px; margin-bottom:20px;">Concepts: getTime(), setInterval(), Math calculations</p>
+            
+            <input type="date" id="bdayInput">
+            <button id="startBtn">Start Countdown</button>
+
+            <div class="countdown-grid" id="timerBox" style="display:none;">
+                <div class="time-box"><span id="days">00</span>Days</div>
+                <div class="time-box"><span id="hours">00</span>Hours</div>
+                <div class="time-box"><span id="mins">00</span>Minutes</div>
+                <div class="time-box"><span id="secs">00</span>Seconds</div>
+            </div>
+            <h3 id="msgBox" style="margin-top:20px; color:#22C55E;"></h3>
+        </div>
+    </div>
+    <footer><p>JS Date & Time Lab &bull; Task 3</p></footer>
+
+    <script>
+        let timerInterval = null;
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            const val = document.getElementById('bdayInput').value;
+            if (!val) { alert("Please pick a birthday date."); return; }
+
+            if (timerInterval) clearInterval(timerInterval);
+
+            const bday = new Date(val);
+            
+            timerInterval = setInterval(() => {
+                const now = new Date();
+                let nextBday = new Date(now.getFullYear(), bday.getMonth(), bday.getDate());
+
+                if (now > nextBday) {
+                    nextBday.setFullYear(now.getFullYear() + 1);
+                }
+
+                const diff = nextBday - now;
+
+                if (diff <= 0) {
+                    document.getElementById('msgBox').textContent = "🎉 Happy Birthday! Have a wonderful day!";
+                    document.getElementById('timerBox').style.display = 'none';
+                    clearInterval(timerInterval);
+                    return;
+                }
+
+                document.getElementById('timerBox').style.display = 'grid';
+                document.getElementById('msgBox').textContent = "";
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / 1000 / 60) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
