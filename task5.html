@@ -1,29 +1,84 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task 5: Event Countdown Timer</title><style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f9;color:#202533;margin:0;padding:28px 16px}
-main{max-width:760px;margin:auto;background:white;padding:26px;border-radius:14px;box-shadow:0 4px 18px #00000010}
-h1{margin-top:0;color:#1769aa}label{display:block;margin:14px 0 6px;font-weight:bold}
-input,select,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px}
-input,select{max-width:100%}button{background:#1769aa;color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}
-button:hover{background:#125486}.result{margin-top:18px;padding:14px;background:#eef6ff;border-radius:8px;min-height:44px}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{display:flex;flex-direction:column}
-a{color:#1769aa}.muted{color:#667085;font-size:.92rem}
-</style></head><body><main>
-<p><a href="index.html">← All tasks</a></p><h1>Task 5: Event Countdown Timer</h1>
-<p>Enter an event name and its date and time.</p>
-<label for="eventName">Event name</label><input id="eventName" type="text" placeholder="My event">
-<label for="eventDate">Event date and time</label><input id="eventDate" type="datetime-local">
-<button id="start">Start countdown</button><div class="result" id="result">Your countdown will appear here.</div>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 5: Event Countdown Timer | JS Date Lab</title>
+    <style>
+        :root { --primary: #7C3AED; --accent: #06B6D4; --bg: #080B18; --card-bg: #151B30; --text: #F8FAFC; --border: #2A3655; }
+        [data-theme="light"] { --bg: #F8FAFC; --card-bg: #FFFFFF; --text: #0F172A; --border: #E2E8F0; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+        body { background:var(--bg); color:var(--text); padding:20px; min-height:100vh; display:flex; flex-direction:column; justify-content:space-between; }
+        .container { max-width:800px; margin:0 auto; width:100%; }
+        header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); margin-bottom:40px; }
+        header a { color:var(--text); text-decoration:none; font-weight:600; }
+        .card { background:var(--card-bg); border:1px solid var(--border); padding:40px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.2); text-align:center; }
+        .form-group { margin-bottom:20px; text-align:left; }
+        label { display:block; margin-bottom:8px; font-weight:600; }
+        input { width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
+        button { background:var(--primary); color:white; border:none; padding:12px 24px; border-radius:8px; cursor:pointer; font-weight:600; width:100%; }
+        .countdown-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:15px; margin-top:30px; }
+        .time-box { background:var(--bg); padding:15px; border-radius:8px; border:1px solid var(--border); }
+        .time-box span { font-size:2rem; font-weight:700; color:var(--accent); display:block; }
+        footer { text-align:center; padding:20px; color:#888; border-top:1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="task4.html">← Previous Task</a>
+            <h3>Task 5: Event Countdown</h3>
+            <a href="task6.html">Next Task →</a>
+        </header>
 
-</main><script>
-let timer;const out=document.getElementById('result');
-document.getElementById('start').addEventListener('click',()=>{clearInterval(timer);
-const name=document.getElementById('eventName').value.trim()||'Your event',value=document.getElementById('eventDate').value,target=new Date(value);
-if(!value||Number.isNaN(target.getTime())){out.textContent='Please enter a valid event date and time.';return;}
-function update(){const diff=target-new Date();if(diff<=0){out.textContent=`${name}: Event Started!`;clearInterval(timer);return;}
-const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-out.textContent=`${name}: ${d} days, ${h} hours, ${m} minutes, ${s} seconds remaining`;}
-update();timer=setInterval(update,1000);
-});
-</script></body></html>
+        <div class="card">
+            <h2>Custom Event Countdown</h2>
+            <p style="color:#888; margin-top:5px; margin-bottom:20px;">Concepts: setInterval(), clearInterval(), Date()</p>
+            
+            <div class="form-group"><label>Event Name:</label><input type="text" id="eventName" placeholder="Tech Conference 2026"></div>
+            <div class="form-group"><label>Event Date & Time:</label><input type="datetime-local" id="eventDate"></div>
+            <button id="startBtn">Start Event Timer</button>
+
+            <div class="countdown-grid" id="timerBox" style="display:none;">
+                <div class="time-box"><span id="d">00</span>Days</div>
+                <div class="time-box"><span id="h">00</span>Hours</div>
+                <div class="time-box"><span id="m">00</span>Minutes</div>
+                <div class="time-box"><span id="s">00</span>Seconds</div>
+            </div>
+            <h3 id="msg" style="margin-top:20px; color:#22C55E;"></h3>
+        </div>
+    </div>
+    <footer><p>JS Date & Time Lab &bull; Task 5</p></footer>
+
+    <script>
+        let interval = null;
+        document.getElementById('startBtn').addEventListener('click', () => {
+            const name = document.getElementById('eventName').value || 'Event';
+            const val = document.getElementById('eventDate').value;
+            if(!val) { alert("Please select date and time."); return; }
+            if(interval) clearInterval(interval);
+
+            const target = new Date(val).getTime();
+
+            interval = setInterval(() => {
+                const now = new Date().getTime();
+                const diff = target - now;
+
+                if (diff <= 0) {
+                    clearInterval(interval);
+                    document.getElementById('msg').textContent = `🚀 ${name} - Event Started!`;
+                    document.getElementById('timerBox').style.display = 'none';
+                    return;
+                }
+
+                document.getElementById('timerBox').style.display = 'grid';
+                document.getElementById('msg').textContent = `Countdown to ${name}:`;
+
+                document.getElementById('d').textContent = String(Math.floor(diff / (1000*60*60*24))).padStart(2,'0');
+                document.getElementById('h').textContent = String(Math.floor((diff / (1000*60*60)) % 24)).padStart(2,'0');
+                document.getElementById('m').textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2,'0');
+                document.getElementById('s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2,'0');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
